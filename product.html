@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Éclat de Nuit | AURA Parfumerie</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #FAFAF8;
+            --bg-secondary: #F5F3EF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #6B6B6B;
+            --accent: #B8956E;
+            --accent-light: #D4B896;
+            --gold: #C9A962;
+            --cream: #F8F6F2;
+            --charcoal: #2C2C2C;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.2s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.3s ease, width 0.3s ease, height 0.3s ease;
+            mix-blend-mode: difference;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(250, 250, 248, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 1rem 5%;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-center a {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text-primary);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-center a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-center a:hover {
+            color: var(--accent);
+        }
+
+        .nav-center a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-icons a {
+            font-size: 1rem;
+            color: var(--text-primary);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-icons a:hover {
+            color: var(--accent);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.6rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Product Section */
+        .product-section {
+            padding: 8rem 10% 5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .product-gallery {
+            position: relative;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 600px;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .main-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: white;
+            z-index: 2;
+        }
+
+        .badge-new {
+            background: var(--accent);
+        }
+
+        .thumbnail-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .thumbnail {
+            width: 100%;
+            height: 100px;
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            opacity: 1;
+            border-color: var(--accent);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-details {
+            padding: 2rem;
+        }
+
+        .breadcrumb {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--accent);
+        }
+
+        .product-category {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+
+        .product-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 400;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .product-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .rating-count {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .product-description {
+            font-size: 0.95rem;
+            font-weight: 300;
+            line-height: 1.9;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .product-options {
+            margin-bottom: 2rem;
+        }
+
+        .option-title {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .size-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .size-btn {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid #e0e0e0;
+            background: white;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+        }
+
+        .size-btn:hover,
+        .size-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            padding: 0.5rem 1rem;
+        }
+
+        .quantity-selector button {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0 0.75rem;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .quantity-selector button:hover {
+            color: var(--accent);
+        }
+
+        .quantity-selector span {
+            padding: 0 1rem;
+            font-size: 0.95rem;
+        }
+
+        .add-to-cart {
+            flex: 1;
+            padding: 1rem 2rem;
+            background: var(--text-primary);
+            color: white;
+            border: none;
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent);
+        }
+
+        .wishlist-btn {
+            width: 50px;
+            height: 50px;
+            border: 1px solid #e0e0e0;
+            background: white;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .wishlist-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Olfactory Notes */
+        .olfactory-notes {
+            margin-bottom: 2.5rem;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 5px;
+        }
+
+        .notes-title {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .note-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .note-icon {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+
+        .note-item h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .note-item p {
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+        }
+
+        /* Product Meta */
+        .product-meta {
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .meta-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .meta-item strong {
+            font-weight: 500;
+            min-width: 120px;
+            color: var(--text-primary);
+        }
+
+        .meta-item span {
+            font-weight: 300;
+            color: var(--text-secondary);
+        }
+
+        /* Product Tabs */
+        .product-tabs {
+            padding: 5rem 10%;
+            background: var(--bg-secondary);
+        }
+
+        .tabs-header {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .tab-btn {
+            padding: 1.5rem 0;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            color: var(--accent);
+        }
+
+        .tab-btn.active::after {
+            transform: scaleX(1);
+        }
+
+        .tab-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .tab-panel p {
+            font-size: 0.95rem;
+            font-weight: 300;
+            line-height: 1.9;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .ingredients-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .ingredient-item {
+            padding: 1rem;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .ingredient-item h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .ingredient-item p {
+            font-size: 0.8rem;
+            margin-bottom: 0;
+        }
+
+        /* Related Products */
+        .related-section {
+            padding: 5rem 10%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--text-primary);
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .related-card {
+            background: white;
+            border-radius: 5px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .related-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .related-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .related-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .related-card:hover .related-image img {
+            transform: scale(1.05);
+        }
+
+        .related-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .related-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .related-info p {
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .related-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--charcoal);
+            padding: 5rem 10% 2rem;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-brand .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            letter-spacing: 0.3em;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.8;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .footer-column h4 {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column ul li a {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.75rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.1em;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-center {
+                display: none;
+            }
+            
+            .product-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .related-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-top {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-section {
+                padding: 6rem 5% 3rem;
+            }
+            
+            .main-image {
+                height: 400px;
+            }
+            
+            .thumbnail-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .thumbnail {
+                height: 70px;
+            }
+            
+            .product-actions {
+                flex-wrap: wrap;
+            }
+            
+            .size-options {
+                flex-wrap: wrap;
+            }
+            
+            .ingredients-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs-header {
+                gap: 1rem;
+            }
+            
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">AURA</a>
+        <div class="nav-center">
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="more.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-icons">
+            <a href="#"><i class="fas fa-search"></i></a>
+            <a href="#">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">2</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Product Section -->
+    <section class="product-section">
+        <div class="product-gallery">
+            <div class="main-image">
+                <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1000" alt="L'Éclat de Nuit">
+                <span class="product-badge badge-new">New Arrival</span>
+            </div>
+            <div class="thumbnail-grid">
+                <div class="thumbnail active">
+                    <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=300" alt="Thumbnail 1">
+                </div>
+                <div class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=300" alt="Thumbnail 2">
+                </div>
+                <div class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=300" alt="Thumbnail 3">
+                </div>
+                <div class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1550600672-d6fb1c4a91d4?w=300" alt="Thumbnail 4">
+                </div>
+            </div>
+        </div>
+
+        <div class="product-details">
+            <p class="breadcrumb">
+                <a href="index.html">Home</a> / 
+                <a href="collection.html">Collection</a> / 
+                Signature
+            </p>
+            <p class="product-category">Signature Collection</p>
+            <h1 class="product-title">L'Éclat de Nuit</h1>
+            <p class="product-price">€185</p>
+            
+            <div class="product-rating">
+                <span class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </span>
+                <span class="rating-count">4.5 (128 reviews)</span>
+            </div>
+
+            <p class="product-description">
+                A luminous fragrance that captures the ethereal beauty of moonlight dancing on midnight waters. 
+                L'Éclat de Nuit weaves together rare jasmine Sambac from India, crisp bergamot from Calabria, 
+                and a base of sensual white musk to create an olfactory experience that lingers like a cherished memory.
+            </p>
+
+            <div class="product-options">
+                <p class="option-title">Select Size</p>
+                <div class="size-options">
+                    <button class="size-btn">50ml</button>
+                    <button class="size-btn active">100ml</button>
+                    <button class="size-btn">150ml</button>
+                </div>
+            </div>
+
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <button>-</button>
+                    <span>1</span>
+                    <button>+</button>
+                </div>
+                <button class="add-to-cart">Add to Cart</button>
+                <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+            </div>
+
+            <div class="olfactory-notes">
+                <h4 class="notes-title">Olfactory Notes</h4>
+                <div class="notes-grid">
+                    <div class="note-item">
+                        <i class="fas fa-leaf note-icon"></i>
+                        <h4>Top</h4>
+                        <p>Bergamot, Pink Pepper</p>
+                    </div>
+                    <div class="note-item">
+                        <i class="fas fa-spa note-icon"></i>
+                        <h4>Heart</h4>
+                        <p>Jasmine Sambac, Iris</p>
+                    </div>
+                    <div class="note-item">
+                        <i class="fas fa-moon note-icon"></i>
+                        <h4>Base</h4>
+                        <p>White Musk, Amber</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-meta">
+                <div class="meta-item">
+                    <strong>Volume:</strong>
+                    <span>100ml</span>
+                </div>
+                <div class="meta-item">
+                    <strong>Concentration:</strong>
+                    <span>Eau de Parfum (20%)</span>
+                </div>
+                <div class="meta-item">
+                    <strong>Origin:</strong>
+                    <span>Grasse, France</span>
+                </div>
+                <div class="meta-item">
+                    <strong>Ingredients:</strong>
+                    <span>100% Natural & Sustainable</span>
+                </div>
+                <div class="meta-item">
+                    <strong>Cruelty-Free:</strong>
+                    <span>Yes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Tabs -->
+    <section class="product-tabs">
+        <div class="tabs-header">
+            <button class="tab-btn active" data-tab="description">Description</button>
+            <button class="tab-btn" data-tab="ingredients">Ingredients</button>
+            <button class="tab-btn" data-tab="shipping">Shipping & Returns</button>
+            <button class="tab-btn" data-tab="reviews">Reviews</button>
+        </div>
+
+        <div class="tab-content">
+            <div class="tab-panel active" id="description">
+                <p>
+                    L'Éclat de Nuit is a tribute to the magical hours between day and night, when the world transforms 
+                    and anything becomes possible. Inspired by the luminous beauty of moonlight, this fragrance captures 
+                    the ethereal quality of starlit skies and the gentle rustle of night-blooming flowers.
+                </p>
+                <p>
+                    Our master perfumer drew inspiration from evenings spent in the gardens of Grasse, where rare jasmine 
+                    flowers open only after sunset, releasing their intoxicating scent into the cool night air. Combined 
+                    with crisp bergamot and sensual white musk, L'Éclat de Nuit creates a sophisticated olfactory journey 
+                    that evolves beautifully throughout the day.
+                </p>
+                <p>
+                    Presented in an elegant bottle with a crystal stopper, each fragrance is hand-filled in our atelier 
+                    in Grasse, ensuring the highest quality and attention to detail that defines the AURA tradition.
+                </p>
+            </div>
+
+            <div class="tab-panel" id="ingredients">
+                <div class="ingredients-list">
+                    <div class="ingredient-item">
+                        <h4>Alcohol Denat.</h4>
+                        <p>Perfume solvent (80%)</p>
+                    </div>
+                    <div class="ingredient-item">
+                        <h4>Parfum (Fragrance)</h4>
+                        <p>Natural & synthetic blend (20%)</p>
+                    </div>
+                    <div class="ingredient-item">
+                        <h4>Jasmine Sambac Absolute</h4>
+                        <p>India - Heart note</p>
+                    </div>
+                    <div class="ingredient-item">
+                        <h4>Bergamot Oil</h4>
+                        <p>Calabria, Italy - Top note</p>
+                    </div>
+                    <div class="ingredient-item">
+                        <h4>White Musk</h4>
+                        <p>Synthetic - Base note</p>
+                    </div>
+                    <div class="ingredient-item">
+                        <h4>Amber</h4>
+                        <p>Natural & synthetic - Base note</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-panel" id="shipping">
+                <p>
+                    <strong>Shipping:</strong> We offer complimentary shipping on all orders over €150. 
+                    Standard delivery takes 3-5 business days within Europe, and 5-7 business days for international orders.
+                </p>
+                <p>
+                    <strong>Returns:</strong> We accept returns within 30 days of purchase. Products must be unopened 
+                    and in their original packaging. Returns are free for orders within the EU.
+                </p>
+                <p>
+                    <strong>Gift Wrapping:</strong> Complimentary luxury gift wrapping is available for all orders. 
+                    Simply select this option at checkout.
+                </p>
+            </div>
+
+            <div class="tab-panel" id="reviews">
+                <div class="review-item" style="margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #e0e0e0;">
+                    <div class="stars" style="margin-bottom: 0.5rem;">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h4 style="margin-bottom: 0.5rem;">"Absolutely mesmerizing"</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                        This fragrance is pure magic. It starts with a fresh, citrusy burst that gradually reveals 
+                        the most beautiful jasmine note. By the end of the day, the musk and amber create a warm, 
+                        sensual dry-down that lingers on your skin. I've received countless compliments.
+                    </p>
+                    <p style="font-size: 0.8rem; color: var(--accent);">Isabella M. - Paris, France</p>
+                </div>
+                <div class="review-item">
+                    <div class="stars" style="margin-bottom: 0.5rem;">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <h4 style="margin-bottom: 0.5rem;">"My new signature scent"</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                        I've tried many luxury fragrances, but L'Éclat de Nuit stands out. It's sophisticated without 
+                        being overpowering, and the quality is evident in every note. The packaging is gorgeous too!
+                    </p>
+                    <p style="font-size: 0.8rem; color: var(--accent);">Alexander K. - London, UK</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-section">
+        <div class="section-header">
+            <p class="section-subtitle">Discover</p>
+            <h2 class="section-title">You May Also Like</h2>
+        </div>
+
+        <div class="related-grid">
+            <a href="product.html" class="related-card">
+                <div class="related-image">
+                    <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=500" alt="Noir Santal">
+                </div>
+                <div class="related-info">
+                    <h3>Noir Santal</h3>
+                    <p>Sandalwood, Vanilla & Amber</p>
+                    <p class="related-price">€210</p>
+                </div>
+            </a>
+            <a href="product.html" class="related-card">
+                <div class="related-image">
+                    <img src="https://images.unsplash.com/photo-1523293188086-b589b9b14571?w=500" alt="Terre d'Hiver">
+                </div>
+                <div class="related-info">
+                    <h3>Terre d'Hiver</h3>
+                    <p>Vetiver & Winter Citrus</p>
+                    <p class="related-price">€195</p>
+                </div>
+            </a>
+            <a href="product.html" class="related-card">
+                <div class="related-image">
+                    <img src="https://images.unsplash.com/photo-1571781565036-d3f759be73e4?w=500" alt="Rose du Désert">
+                </div>
+                <div class="related-info">
+                    <h3>Rose du Désert</h3>
+                    <p>Damask Rose & Ambergris</p>
+                    <p class="related-price">€225</p>
+                </div>
+            </a>
+            <a href="product.html" class="related-card">
+                <div class="related-image">
+                    <img src="https://images.unsplash.com/photo-1550600672-d6fb1c4a91d4?w=500" alt="Ombre Blanche">
+                </div>
+                <div class="related-info">
+                    <h3>Ombre Blanche</h3>
+                    <p>Bergamot, Iris & Cedar</p>
+                    <p class="related-price">€175</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">AURA</div>
+                <p>
+                    Haute Parfumerie crafting timeless olfactory narratives through 
+                    rare botanicals and modern alchemy since 1985.
+                </p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collection.html">Collection</a></li>
+                    <li><a href="more.html">Our Story</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="#">Signature</a></li>
+                    <li><a href="#">Limited Editions</a></li>
+                    <li><a href="#">Gift Sets</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:contact@aura-parfumerie.com">contact@aura-parfumerie.com</a></li>
+                    <li><a href="tel:+33493123456">+33 4 93 12 34 56</a></li>
+                    <li><a href="#">Grasse, France</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AURA Parfumerie. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Custom cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+        let followerX = 0, followerY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.2;
+            cursorY += (mouseY - cursorY) * 0.2;
+            followerX += (mouseX - followerX) * 0.1;
+            followerY += (mouseY - followerY) * 0.1;
+            
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            cursorFollower.style.left = followerX + 'px';
+            cursorFollower.style.top = followerY + 'px';
+            
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Cursor hover effect
+        const hoverElements = document.querySelectorAll('a, button, .product-card, .thumbnail, .size-btn');
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(1.5)';
+                cursorFollower.style.transform = 'scale(1.5)';
+                cursorFollower.style.width = '60px';
+                cursorFollower.style.height = '60px';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursorFollower.style.transform = 'scale(1)';
+                cursorFollower.style.width = '40px';
+                cursorFollower.style.height = '40px';
+            });
+        });
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Size buttons
+        const sizeBtns = document.querySelectorAll('.size-btn');
+        sizeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                sizeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Tab functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.dataset.tab;
+                
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabPanels.forEach(p => p.classList.remove('active'));
+                
+                btn.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Thumbnails
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const mainImage = document.querySelector('.main-image img');
+        
+        thumbnails.forEach(thumb => {
+            thumb.addEventListener('click', () => {
+                thumbnails.forEach(t => t.classList.remove('active'));
+                thumb.classList.add('active');
+                mainImage.src = thumb.querySelector('img').src.replace('w=300', 'w=1000');
+            });
+        });
+    </script>
+</body>
+</html>
